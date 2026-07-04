@@ -409,3 +409,10 @@ void AddSC_profession_progression()
 {
     AddProfessionProgressionScripts();
 }
+
+// Loader entry point. This name MUST match the module folder
+// (mod-profession-progression -> Addmod_profession_progressionScripts).
+void Addmod_profession_progressionScripts()
+{
+    AddSC_profession_progression();
+}
