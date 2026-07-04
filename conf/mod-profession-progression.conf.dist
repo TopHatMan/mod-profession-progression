@@ -1,0 +1,73 @@
+[worldserver]
+
+###################################################################################################
+# ProfessionProgression
+#
+# Progressive primary-profession slots with Vanilla/TBC/Wrath profession caps.
+#
+# Active primary profession list by era:
+#   Vanilla = 9  professions: Alchemy, Blacksmithing, Enchanting, Engineering, Herbalism,
+#               Leatherworking, Mining, Skinning, Tailoring.
+#   TBC     = 10 professions: Vanilla + Jewelcrafting.
+#   Wrath   = 11 professions: TBC + Inscription.
+#
+# Slot progression:
+#   - Players start with 2 primary profession slots.
+#   - Top two professions both >= 75  -> 3rd slot opens.
+#   - Top two professions both >= 150 -> 4th slot opens.
+#   - Extra professions cannot pass the lower skill of the pair above them.
+#   - When #3/#4 both master the current era cap -> #5/#6 open.
+#   - When #5/#6 both master the current era cap -> #7/#8 open, and so on.
+#
+# This module does not unlearn professions and does not bypass normal trainer tiers.
+###################################################################################################
+
+ProfessionProgression.Enable = 1
+ProfessionProgression.Announce = 1
+ProfessionProgression.Debug = 0
+
+# Profession era / progression lock.
+# 0 = Vanilla: cap 300, classic 9 professions only.
+# 1 = TBC:     cap 375, Jewelcrafting available if AutoExpansionProfessions is on.
+# 2 = Wrath:   cap 425 by default here, Inscription available if AutoExpansionProfessions is on.
+#
+# For your current Classic-gated server, leave this at 0.
+ProfessionProgression.ExpansionStage = 0
+
+# Era caps. You asked for 375 and 425 logic to already exist, even though nobody should reach it
+# while the expansions are gated.
+ProfessionProgression.VanillaSkillCap = 300
+ProfessionProgression.TbcSkillCap = 375
+ProfessionProgression.WrathSkillCap = 425
+
+# Manual override. 0 = use cap from ExpansionStage above.
+# Example: set to 450 if you later decide Wrath should use the full stock WotLK cap.
+ProfessionProgression.MaxSkillCap = 0
+
+# Default primary slots before progression unlocks.
+ProfessionProgression.BaseSlots = 2
+
+# Automatically set max unlockable slots to the number of professions active for the era:
+# Vanilla 9, TBC 10, Wrath 11.
+ProfessionProgression.AutoMaxPrimarySlots = 1
+
+# Only used if AutoMaxPrimarySlots = 0.
+ProfessionProgression.MaxPrimarySlots = 9
+
+# Automatically include Jewelcrafting at TBC and Inscription at Wrath.
+ProfessionProgression.AutoExpansionProfessions = 1
+
+# Manual profession toggles. Only used if AutoExpansionProfessions = 0.
+ProfessionProgression.IncludeJewelcrafting = 0
+ProfessionProgression.IncludeInscription = 0
+
+# First extra slot unlocks when the player's top two primary professions both reach this value.
+ProfessionProgression.UnlockThirdAt = 75
+
+# Fourth slot unlocks when the player's top two primary professions both reach this value.
+ProfessionProgression.UnlockFourthAt = 150
+
+# After the first four slots, every mastered pair opens the next pair.
+# 0 = use the current era skill cap: 300 / 375 / 425.
+# Example: in Vanilla, #3 and #4 both 300 -> #5 and #6 open.
+ProfessionProgression.PairUnlockAt = 0
